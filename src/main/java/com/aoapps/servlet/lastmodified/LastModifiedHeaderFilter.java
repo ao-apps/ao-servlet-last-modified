@@ -1,6 +1,6 @@
 /*
  * ao-servlet-last-modified - Automatically adds lastModified URL parameters to ensure latest resources always used.
- * Copyright (C) 2019, 2020, 2021, 2022, 2023, 2024  AO Industries, Inc.
+ * Copyright (C) 2019, 2020, 2021, 2022, 2023, 2024, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -72,9 +72,11 @@ public class LastModifiedHeaderFilter implements Filter {
           // Expiration (1 year = 365.25 days)
           + ",max-age=31557600"
           // + ",s-maxage=31557600" // Use same value for proxies
-          + ",max-stale=31557600"
-          + ",stale-while-revalidate=31557600"
-          + ",stale-if-error=31557600"
+          // max-stale is client request directive
+          // + ",max-stale=31557600"
+          // Skip stale on immutable
+          // + ",stale-while-revalidate=31557600"
+          // + ",stale-if-error=31557600"
           // Revalidation and reloading
           + ",immutable";
 

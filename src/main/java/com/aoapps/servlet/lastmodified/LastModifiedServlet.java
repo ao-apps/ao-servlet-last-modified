@@ -1,6 +1,6 @@
 /*
  * ao-servlet-last-modified - Automatically adds lastModified URL parameters to ensure latest resources always used.
- * Copyright (C) 2013, 2014, 2016, 2017, 2019, 2020, 2021, 2022, 2023, 2024, 2025  AO Industries, Inc.
+ * Copyright (C) 2013, 2014, 2016, 2017, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -126,7 +126,8 @@ public class LastModifiedServlet extends HttpServlet {
           // Expiration (5 minutes)
           + ",max-age=300"
           // + ",s-maxage=300" // Use same value for proxies
-          + ",max-stale=300"
+          // max-stale is client request directive
+          //+ ",max-stale=300"
           + ",stale-while-revalidate=300"
           + ",stale-if-error=300";
 
