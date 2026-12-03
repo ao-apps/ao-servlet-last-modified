@@ -127,7 +127,7 @@ public class LastModifiedServlet extends HttpServlet {
           + ",max-age=300"
           // + ",s-maxage=300" // Use same value for proxies
           // max-stale is client request directive
-          //+ ",max-stale=300"
+          // + ",max-stale=300"
           + ",stale-while-revalidate=300"
           + ",stale-if-error=300";
 
